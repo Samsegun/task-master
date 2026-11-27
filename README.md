@@ -11,6 +11,7 @@ A REST API for a collaborative project management tool — handling user authent
 ## Features
 
 - JWT authentication with access/refresh token rotation via HTTP-only cookies
+- CSRF defense requiring `X-CSRF-Protection: 1` on state-changing requests, alongside credentialed CORS
 - Project CRUD with role-based access control (Owner, Member)
 - Task CRUD with status, priority, and member assignment
 - Project invitations with dual-token flow (new vs. existing users)

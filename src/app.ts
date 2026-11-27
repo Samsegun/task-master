@@ -6,6 +6,7 @@ import helmet from "helmet";
 import morgan from "morgan";
 import config from "./config/appConfig";
 import { setupSwagger } from "./config/swagger";
+import csrfProtection from "./middleware/CsrfProtectionMiddleware";
 import errorHandler from "./middleware/errorHandler";
 import appRouter from "./routes";
 
@@ -30,6 +31,7 @@ app.use(
     }),
 );
 
+app.use(csrfProtection);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use(morgan("combined"));
